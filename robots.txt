@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jaclinn70.github.io/smarttour-studio/sitemap.xml
