@@ -51,11 +51,9 @@ input{width:100%;padding:13px 14px;border-radius:12px;border:none;font-size:16px
 
 <div class="card">
 <h2>📅 Запись на практикум</h2>
-<p>Выберите день и время, укажите имя — и нажмите «Записаться». Заявка уйдёт Ольге в Telegram, она подтвердит запись лично.</p>
-<div class="days" id="days"></div>
-<div class="slots" id="slots"></div>
-<input id="name" type="text" placeholder="Ваше имя">
-<button class="btn accent" onclick="book()">Записаться</button>
+<p>Выберите удобный день и время в календаре Ольги — свободные часы видны сразу, занятые закрываются автоматически.</p>
+<a class="btn accent" target="_blank" rel="noopener" href="https://calendar.app.google/agAhys8rHf3X3xqd6">Выбрать время и записаться<small>открывается календарь записи Ольги</small></a>
+<p style="margin:4px 0 0">Если случай срочный или не нашлось подходящего времени — напишите Ольге лично, и вы найдёте другую возможность.</p>
 </div>
 
 <p class="foot">Страница сделана с любовью подругой Ольги —<br>такая же страница ссылок для вашего бизнеса: <a href="links.html">Лора, SmartTour Studio</a></p>
@@ -66,21 +64,5 @@ input{width:100%;padding:13px 14px;border-radius:12px;border:none;font-size:16px
 <button class="close" onclick="document.getElementById('poster').style.display='none'">Закрыть</button>
 </div>
 
-<script>
-const daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots');
-let selDay=null,selSlot=null;
-const fmt=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'short'});
-for(let i=1;i<=14;i++){const d=new Date();d.setDate(d.getDate()+i);
- const b=document.createElement('button');b.className='day';b.textContent=fmt.format(d);
- b.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selDay=fmt.format(d)+' '+d.getFullYear();};
- daysEl.appendChild(b);}
-['10:00','12:00','15:00','17:00','19:00'].forEach(t=>{const b=document.createElement('button');b.className='slot';b.textContent=t;
- b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selSlot=t;};
- slotsEl.appendChild(b);});
-function book(){const name=document.getElementById('name').value.trim();
- if(!selDay||!selSlot){alert('Пожалуйста, выберите день и время.');return;}
- const text='Здравствуйте, Ольга! Хочу записаться на практикум ACT.\nДень: '+selDay+'\nВремя: '+selSlot+(name?'\nИмя: '+name:'');
- window.open('https://t.me/share/url?url=&text='+encodeURIComponent(text),'_blank');}
-</script>
 </body>
 </html>
