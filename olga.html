@@ -84,7 +84,7 @@ function setLang(l){
  document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("sel",b.dataset.lang===l));
  try{localStorage.setItem("olga-lang",l);}catch(e){}
 }
-document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);try{history.replaceState(null,"","?lang="+b.dataset.lang);}catch(e){}});
 (function(){
  const q=new URLSearchParams(location.search).get("lang");
  let saved=null; try{saved=localStorage.getItem("olga-lang");}catch(e){}
